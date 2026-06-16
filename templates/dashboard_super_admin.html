@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Super Admin - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft" style="background-color: var(--text-dark);">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ nama }}</h4>
+                    <p>Super Admin</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">System Overview</p>
+                <a href="{{ url_for('dashboard_super_admin') }}" class="menu-item active">
+                    <i class="fas fa-server"></i> System Dashboard
+                </a>
+                <a href="{{ url_for('laporan_keseluruhan') }}" class="menu-item">
+                    <i class="fas fa-database"></i> Laporan Keseluruhan
+                </a>
+                <p class="menu-label">User Management</p>
+                <a href="{{ url_for('kelola_admin') }}" class="menu-item">
+                    <i class="fas fa-users-cog"></i> Kelola Admin
+                </a>
+                <a href="{{ url_for('tambah_admin') }}" class="menu-item">
+                    <i class="fas fa-user-plus"></i> Tambah Admin
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <h1>System Analytics</h1>
+                <p class="text-muted">Ringkasan performa dan data sistem Cura & Care School.</p>
+            </header>
+
+            <!-- PRIMARY STATS -->
+            <section class="stats-grid mb-2">
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: var(--primary-lighter); color: var(--primary-color);">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ total_siswa }}</h3>
+                        <p>Total Siswa</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: var(--primary-lightest); color: var(--accent-color);">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ total_admin }}</h3>
+                        <p>Total Admin</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #FEF3C7; color: #D97706;">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ total_laporan }}</h3>
+                        <p>Total Laporan</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #DCFCE7; color: #16A34A;">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ total_tips }}</h3>
+                        <p>Total Tips</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATUS BREAKDOWN -->
+            <section class="mb-2">
+                <h2 class="mb-1">Breakdown Laporan</h2>
+                <div class="stats-grid">
+                    <div class="stat-card shadow-modern rounded-modern p-2 bg-white border-left" style="border-left: 5px solid var(--accent-warning) !important;">
+                        <div class="stat-content">
+                            <p class="text-muted">Baru / Pending</p>
+                            <h3>{{ stats.get('Pending', 0) }}</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card shadow-modern rounded-modern p-2 bg-white border-left" style="border-left: 5px solid var(--accent-info) !important;">
+                        <div class="stat-content">
+                            <p class="text-muted">Sedang Diproses</p>
+                            <h3>{{ stats.get('Diproses', 0) }}</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card shadow-modern rounded-modern p-2 bg-white border-left" style="border-left: 5px solid var(--accent-success) !important;">
+                        <div class="stat-content">
+                            <p class="text-muted">Selesai / Teratasi</p>
+                            <h3>{{ stats.get('Selesai', 0) }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions mb-2">
+                <h2 class="mb-1">Kontrol Cepat</h2>
+                <div class="action-buttons">
+                    <a href="{{ url_for('laporan_keseluruhan') }}" class="btn btn-primary btn-large rounded-modern shadow-md hover-lift">
+                        <i class="fas fa-file-download mr-2"></i> Ekspor Laporan
+                    </a>
+                    <a href="{{ url_for('kelola_admin') }}" class="btn btn-secondary btn-large rounded-modern shadow-md hover-lift">
+                        <i class="fas fa-users-cog mr-2"></i> Manajemen Petugas
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cura & Care School - Modern facility management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- MODERN NAVBAR -->
+    <header class="navbar shadow-soft">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <span class="logo-icon">🐢</span>
+                <span class="logo-text">Cura & Care</span>
+            </div>
+            
+            <nav class="navbar-nav">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#data" class="nav-link">Data</a>
+                <a href="#tips" class="nav-link">Tips</a>
+            </nav>
+
+            <div class="navbar-right">
+                <a href="{{ url_for('login') }}" class="btn btn-accent rounded-modern shadow-md">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Masuk
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (SPLIT 50/50) -->
+    <section id="home" class="hero-modern container">
+        <div class="hero-left">
+            <h1>Maintain Your School <br><span style="color: var(--accent-color);">Better & Faster.</span></h1>
+            <p>Platform pengaduan sarana dan prasarana sekolah yang modern, cepat, dan transparan. Laporkan kerusakan fasilitas dalam hitungan detik.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-large rounded-modern shadow-lg hover-lift">
+                    Mulai Sekarang <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-decoration"></div>
+            <div class="hero-image-frame">
+                <img src="{{ url_for('static', filename='uploads/sekolah.jpg') }}" alt="School Facilities">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="section-about">
+        <div class="container text-center mb-2">
+            <h2 class="mb-1">Tentang Kami</h2>
+            <p class="text-muted" style="max-width: 700px; margin: 0 auto;">Cura & Care adalah inisiatif sekolah untuk memastikan setiap fasilitas pendukung belajar mengajar selalu dalam kondisi prima melalui sistem pelaporan yang terintegrasi.</p>
+        </div>
+        <div class="about-grid">
+            <div class="stat-card shadow-modern hover-lift rounded-modern p-2">
+                <div class="stat-icon" style="background-color: var(--primary-lightest); color: var(--primary-color);">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div>
+                    <h3>Respon Cepat</h3>
+                    <p>Laporan Anda diproses langsung oleh tim sarpras kami.</p>
+                </div>
+            </div>
+            <div class="stat-card shadow-modern hover-lift rounded-modern p-2">
+                <div class="stat-icon" style="background-color: var(--primary-lightest); color: var(--primary-color);">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div>
+                    <h3>Transparan</h3>
+                    <p>Pantau status laporan Anda secara real-time dari dashboard.</p>
+                </div>
+            </div>
+            <div class="stat-card shadow-modern hover-lift rounded-modern p-2">
+                <div class="stat-icon" style="background-color: var(--primary-lightest); color: var(--primary-color);">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <h3>Terjamin</h3>
+                    <p>Kualitas perbaikan yang terstandarisasi untuk kenyamanan siswa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA SECTION (RECENT REPORTS) -->
+    <main id="data" class="main-container">
+        <section class="section-laporan">
+            <div class="section-header">
+                <h2>Laporan Terkini</h2>
+                <p>Data terbaru fasilitas yang sedang dalam penanganan</p>
+            </div>
+
+            {% if laporan %}
+                <div class="laporan-grid">
+                    {% for item in laporan %}
+                        <div class="laporan-card shadow-modern rounded-modern hover-lift">
+                            <div class="card-header">
+                                {% if item.foto %}
+                                    <img src="{{ url_for('uploaded_file', filename=item.foto) }}" alt="Foto" class="card-image" style="object-fit: cover;">
+                                {% else %}
+                                    <div class="placeholder-image">
+                                        <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                                    </div>
+                                {% endif %}
+                                <span class="badge badge-{{ item.status|lower|replace(' ', '') }} shadow-sm">
+                                    {{ item.status }}
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <h3>{{ item.judul }}</h3>
+                                <div class="card-meta">
+                                    <p><i class="fas fa-map-marker-alt mr-1"></i> {{ item.lokasi }}</p>
+                                    <p><i class="fas fa-calendar-alt mr-1"></i> {{ item.tanggal|strftime('%d %b %Y') }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state shadow-soft rounded-modern">
+                    <p>Belum ada laporan data yang tersedia saat ini.</p>
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- TIPS SECTION -->
+        <section id="tips" class="section-tips mt-2 rounded-modern shadow-soft">
+            <div class="section-header">
+                <h2>Tips & Trik</h2>
+                <p>Cara cerdas merawat fasilitas sekolah bersama-sama</p>
+            </div>
+
+            {% if tips %}
+                <div class="tips-grid">
+                    {% for tip in tips %}
+                        <div class="tips-card shadow-sm hover-lift rounded-modern">
+                            <div class="tips-icon">
+                                {% if tip.ikon_atau_foto and tip.ikon_atau_foto|length > 2 %}
+                                    <img src="{{ url_for('uploaded_file', filename=tip.ikon_atau_foto) }}" alt="Tips" style="width: 50px; height: 50px; object-fit: contain;">
+                                {% else %}
+                                    {{ tip.ikon_atau_foto or '💡' }}
+                                {% endif %}
+                            </div>
+                            <h3>{{ tip.judul_tips }}</h3>
+                            <p class="text-muted">{{ tip.isi_tips[:100] }}...</p>
+                            <div class="tips-date mt-1">
+                                <i class="fas fa-clock mr-1"></i> {{ tip.tanggal_dibuat|strftime('%d %b %Y') }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>Tips belum tersedia.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <!-- MODERN FOOTER -->
+    <footer class="footer mt-10 pt-20 shadow-soft">
+        <div class="footer-content container" style="max-width: 1400px; margin-top: 50">
+            <div class="footer-section">
+                <div class="sidebar-brand mb-1">
+                    <span class="logo-icon">🐢</span> Cura & Care
+                </div>
+                <p>Menjaga kualitas sarana pendidikan untuk masa depan yang lebih baik.</p>
+            </div>
+            <div class="footer-section" style="border-left: 1px solid var(--primary-light); padding-left: var(--spacing-lg);">
+                <h4>Navigasi</h4>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#about">About Us</a></p>
+                <p><a href="#data">Data</a></p>
+                <p><a href="#tips">Tips</a></p>
+            </div>
+            <div class="footer-section" style="border-left: 1px solid var(--primary-light); padding-left: var(--spacing-lg);">
+                <h4>Hubungi Kami</h4>
+                <p><i class="fas fa-envelope mr-2"></i> sarpras@sekolah.sch.id</p>
+                <p><i class="fas fa-phone mr-2"></i> (021) 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Cura & Care School. International Standard Facility Management.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Tips - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft" style="background-color: var(--accent-color);">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Admin') }}</h4>
+                    <p>Admin Sarpras</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Management</p>
+                <a href="{{ url_for('dashboard_admin') }}" class="menu-item">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="{{ url_for('kelola_laporan') }}" class="menu-item">
+                    <i class="fas fa-clipboard-list"></i> Kelola Laporan
+                </a>
+                <p class="menu-label">Content</p>
+                <a href="{{ url_for('kelola_tips') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i> Kelola Tips
+                </a>
+                <a href="{{ url_for('tambah_tips') }}" class="menu-item active">
+                    <i class="fas fa-plus-square"></i> Tambah Tips
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('kelola_tips') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Kelola Tips
+                    </a>
+                </div>
+                <h1>Tambah Tips & Trik</h1>
+                <p class="text-muted">Buat konten edukasi untuk membantu warga sekolah menjaga fasilitas.</p>
+            </header>
+
+            <section class="form-container">
+                <div class="form-box shadow-modern rounded-modern">
+                    {% if error %}
+                        <div class="alert alert-error mb-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i> {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data" class="form-tips">
+                        <!-- JUDUL TIPS -->
+                        <div class="form-group">
+                            <label for="judul">
+                                <i class="fas fa-heading label-icon"></i> Judul Tips <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="judul" 
+                                name="judul" 
+                                class="form-input rounded-modern"
+                                placeholder="Contoh: Cara Merawat AC Kelas"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <!-- ISI TIPS -->
+                        <div class="form-group">
+                            <label for="isi">
+                                <i class="fas fa-align-left label-icon"></i> Isi Konten Tips <span class="required">*</span>
+                            </label>
+                            <textarea 
+                                id="isi" 
+                                name="isi" 
+                                class="form-textarea rounded-modern"
+                                placeholder="Tuliskan panduan atau tips secara lengkap..."
+                                required
+                                rows="8"
+                                maxlength="2000"
+                            ></textarea>
+                        </div>
+
+                        <!-- IKON / FOTO -->
+                        <div class="form-group">
+                            <label><i class="fas fa-icons label-icon"></i> Ikon / Gambar</label>
+                            
+                            <div class="icon-selection-grid gap-1 mt-1">
+                                <div class="icon-option shadow-soft rounded-modern p-1 d-flex flex-column align-center">
+                                    <label class="d-flex align-center gap-1 mb-1" style="width: 100%;">
+                                        <input type="radio" name="icon-type" value="emoji" checked> 
+                                        <span>Gunakan Emoji</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="emoji" 
+                                        name="emoji" 
+                                        class="form-input rounded-modern text-center"
+                                        placeholder="💡"
+                                        maxlength="5"
+                                        value="💡"
+                                        style="font-size: 2rem;"
+                                    >
+                                </div>
+
+                                <div class="icon-option shadow-soft rounded-modern p-1 d-flex flex-column align-center">
+                                    <label class="d-flex align-center gap-1 mb-1" style="width: 100%;">
+                                        <input type="radio" name="icon-type" value="foto"> 
+                                        <span>Upload Gambar</span>
+                                    </label>
+                                    <div class="file-upload rounded-modern w-full">
+                                        <input type="file" id="ikon" name="ikon" class="file-input" accept="image/*">
+                                        <label for="ikon" class="file-label p-1">
+                                            <i class="fas fa-image mb-1" style="font-size: 1.5rem;"></i>
+                                            <span class="text-xs">Klik untuk pilih</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn btn-accent btn-large rounded-modern shadow-md hover-lift">
+                                <i class="fas fa-save mr-2"></i> Simpan Tips
+                            </button>
+                            <a href="{{ url_for('kelola_tips') }}" class="btn btn-secondary btn-large rounded-modern">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

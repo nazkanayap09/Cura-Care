@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Lapor - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Siswa') }}</h4>
+                    <p>Siswa</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Main Menu</p>
+                <a href="{{ url_for('dashboard_siswa') }}" class="menu-item">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="{{ url_for('form_lapor') }}" class="menu-item active">
+                    <i class="fas fa-plus-circle"></i> Form Lapor
+                </a>
+                <a href="{{ url_for('riwayat_laporan') }}" class="menu-item">
+                    <i class="fas fa-history"></i> Riwayat Laporan
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('dashboard_siswa') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+                    </a>
+                </div>
+                <h1>Form Pengaduan</h1>
+                <p class="text-muted">Laporkan kerusakan fasilitas sekolah dengan detail.</p>
+            </header>
+
+            <section class="form-container">
+                <div class="form-box shadow-modern rounded-modern">
+                    <form action="{{ url_for('form_lapor') }}" method="POST" enctype="multipart/form-data">
+                        <!-- JUDUL -->
+                        <div class="form-group">
+                            <label for="judul">
+                                <i class="fas fa-tag label-icon"></i> Judul Kerusakan <span class="required">*</span>
+                            </label>
+                            <input type="text" id="judul" name="judul" class="form-input rounded-modern" placeholder="Contoh: AC Ruang Kelas X-A Bocor" required>
+                            <span class="form-help">Berikan judul singkat dan jelas</span>
+                        </div>
+
+                        <!-- LOKASI -->
+                        <div class="form-group">
+                            <label for="lokasi">
+                                <i class="fas fa-map-marker-alt label-icon"></i> Lokasi Fasilitas <span class="required">*</span>
+                            </label>
+                            <input type="text" id="lokasi" name="lokasi" class="form-input rounded-modern" placeholder="Contoh: Lab Komputer, Lantai 2" required>
+                            <span class="form-help">Sebutkan ruangan atau area spesifik</span>
+                        </div>
+
+                        <!-- DETAIL -->
+                        <div class="form-group">
+                            <label for="detail">
+                                <i class="fas fa-align-left label-icon"></i> Detail Kronologi <span class="required">*</span>
+                            </label>
+                            <textarea id="detail" name="detail" class="form-textarea rounded-modern" rows="5" placeholder="Jelaskan detail kerusakan dan kapan terjadi..." required></textarea>
+                            <span class="form-help">Ceritakan kronologi singkat kerusakan</span>
+                        </div>
+
+                        <!-- FOTO -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-camera label-icon"></i> Upload Bukti Foto
+                            </label>
+                            <div class="file-upload rounded-modern hover-lift" id="drop-area">
+                                <input type="file" id="foto" name="foto" class="file-input" accept="image/*">
+                                <label for="foto" class="file-label">
+                                    <div class="mb-1" style="font-size: 2.5rem; color: var(--primary-color);">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </div>
+                                    <span>Pilih foto atau drag & drop di sini</span>
+                                    <small class="text-muted">(Format: JPG, PNG, WEBP - Max 16MB)</small>
+                                </label>
+                            </div>
+                            
+                            <!-- Preview Image -->
+                            <div id="preview-container" class="mt-1" style="display: none;">
+                                <p class="text-sm font-bold mb-1">Preview Foto:</p>
+                                <img id="preview-image" src="#" alt="Preview" class="shadow-md rounded-modern" style="max-height: 200px;">
+                                <button type="button" id="remove-photo" class="btn btn-danger btn-small rounded-sm mt-1">Hapus Foto</button>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn btn-accent btn-large rounded-modern shadow-md hover-lift">
+                                <i class="fas fa-paper-plane mr-2"></i> Kirim Laporan
+                            </button>
+                            <a href="{{ url_for('dashboard_siswa') }}" class="btn btn-secondary btn-large rounded-modern">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

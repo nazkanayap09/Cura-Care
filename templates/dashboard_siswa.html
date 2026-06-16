@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Siswa - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ nama }}</h4>
+                    <p>Siswa</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Main Menu</p>
+                <a href="{{ url_for('dashboard_siswa') }}" class="menu-item active">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="{{ url_for('form_lapor') }}" class="menu-item">
+                    <i class="fas fa-plus-circle"></i> Form Lapor
+                </a>
+                <a href="{{ url_for('riwayat_laporan') }}" class="menu-item">
+                    <i class="fas fa-history"></i> Riwayat Laporan
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <h1>Dashboard Siswa</h1>
+                <p class="text-muted">Selamat datang kembali! Berikut ringkasan laporan Anda.</p>
+            </header>
+
+            <!-- STATISTICS CARDS -->
+            <section class="stats-grid mb-2">
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #FEF3C7; color: #D97706;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Pending', 0) }}</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #E0F2FE; color: #0284C7;">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Diproses', 0) }}</h3>
+                        <p>Diproses</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #DCFCE7; color: #16A34A;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Selesai', 0) }}</h3>
+                        <p>Selesai</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #F3E8FF; color: #9333EA;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Pending', 0)|int + stats.get('Diproses', 0)|int + stats.get('Selesai', 0)|int }}</h3>
+                        <p>Total Laporan</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions mb-2">
+                <div class="d-flex justify-between align-center mb-1">
+                    <h2 class="mb-0">Tindakan Cepat</h2>
+                </div>
+                <div class="action-buttons">
+                    <a href="{{ url_for('form_lapor') }}" class="btn btn-accent btn-large rounded-modern shadow-md hover-lift">
+                        <i class="fas fa-plus-circle mr-2"></i> Buat Laporan Baru
+                    </a>
+                    <a href="{{ url_for('riwayat_laporan') }}" class="btn btn-primary btn-large rounded-modern shadow-md hover-lift">
+                        <i class="fas fa-list mr-2"></i> Lihat Riwayat
+                    </a>
+                </div>
+            </section>
+
+            <!-- INFO BOX -->
+            <section class="info-section">
+                <div class="info-box shadow-soft rounded-modern bg-white">
+                    <div class="d-flex align-center mb-1">
+                        <i class="fas fa-lightbulb text-warning mr-2" style="font-size: 1.5rem;"></i>
+                        <h3 class="mb-0">Informasi Penting</h3>
+                    </div>
+                    <ul class="text-muted">
+                        <li>Laporan Anda akan ditinjau oleh tim sarpras sekolah dalam 1x24 jam.</li>
+                        <li>Pastikan foto yang diunggah jelas untuk mempercepat proses identifikasi.</li>
+                        <li>Status "Diproses" berarti perbaikan sedang dijadwalkan atau dilakukan.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

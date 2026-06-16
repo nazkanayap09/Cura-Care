@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail & Proses Laporan - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft" style="background-color: var(--accent-color);">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Admin') }}</h4>
+                    <p>Admin Sarpras</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Management</p>
+                <a href="{{ url_for('dashboard_admin') }}" class="menu-item">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="{{ url_for('kelola_laporan') }}" class="menu-item active">
+                    <i class="fas fa-clipboard-list"></i> Kelola Laporan
+                </a>
+                <p class="menu-label">Content</p>
+                <a href="{{ url_for('kelola_tips') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i> Kelola Tips
+                </a>
+                <a href="{{ url_for('tambah_tips') }}" class="menu-item">
+                    <i class="fas fa-plus-square"></i> Tambah Tips
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('kelola_laporan') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Kelola Laporan
+                    </a>
+                </div>
+                <div class="d-flex justify-between align-center">
+                    <h1>Proses Laporan</h1>
+                    <span class="badge badge-large badge-{{ laporan.status|lower|replace(' ', '') }} shadow-sm">
+                        {{ laporan.status }}
+                    </span>
+                </div>
+            </header>
+
+            <div class="detail-grid">
+                <div class="detail-main shadow-modern rounded-modern bg-white p-2">
+                    <h2 class="mb-1">{{ laporan.judul }}</h2>
+                    
+                    <div class="d-flex gap-2 flex-wrap mb-2 border-bottom pb-1">
+                        <span><i class="fas fa-user text-muted mr-1"></i> <strong>{{ laporan.nama_siswa }}</strong></span>
+                        <span><i class="fas fa-map-marker-alt text-muted mr-1"></i> {{ laporan.lokasi }}</span>
+                        <span><i class="fas fa-calendar-alt text-muted mr-1"></i> {{ laporan.tanggal|strftime('%d %B %Y %H:%M') }}</span>
+                        <span><i class="fas fa-hashtag text-muted mr-1"></i> ID: #{{ laporan.id }}</span>
+                    </div>
+
+                    <div class="detail-section mb-2">
+                        <h3 class="text-sm font-bold text-muted uppercase mb-1">Kronologi Kerusakan</h3>
+                        <div class="detail-content p-1 bg-light rounded-modern">
+                            {{ laporan.detail }}
+                        </div>
+                    </div>
+
+                    {% if laporan.foto %}
+                    <div class="detail-section mb-2">
+                        <h3 class="text-sm font-bold text-muted uppercase mb-1">Foto Bukti</h3>
+                        <div class="detail-image-container shadow-soft rounded-modern overflow-hidden">
+                            <img src="{{ url_for('uploaded_file', filename=laporan.foto) }}" alt="Foto Kerusakan" style="width: 100%; height: auto; display: block;">
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="detail-sidebar d-flex flex-column gap-1">
+                    <!-- PROCESSING FORM -->
+                    <div class="response-card shadow-modern rounded-modern bg-white p-2">
+                        <h3 class="text-sm font-bold uppercase mb-2"><i class="fas fa-tools mr-1"></i> Update Status & Solusi</h3>
+                        <form action="{{ url_for('proses_laporan', laporan_id=laporan.id) }}" method="POST">
+                            <div class="form-group mb-1">
+                                <label for="status" class="text-xs font-bold uppercase text-muted">Ubah Status</label>
+                                <select id="status" name="status" class="form-input rounded-modern mt-1" required>
+                                    <option value="Pending" {% if laporan.status == 'Pending' %}selected{% endif %}>⏳ Pending</option>
+                                    <option value="Diproses" {% if laporan.status == 'Diproses' %}selected{% endif %}>⚙️ Diproses</option>
+                                    <option value="Selesai" {% if laporan.status == 'Selesai' %}selected{% endif %}>✅ Selesai</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-1">
+                                <label for="tanggapan" class="text-xs font-bold uppercase text-muted">Pesan Solusi Admin</label>
+                                <textarea id="tanggapan" name="tanggapan" class="form-textarea rounded-modern mt-1" rows="5" placeholder="Tuliskan tindakan yang diambil..." required>{{ laporan.tanggapan_admin or '' }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-accent btn-block rounded-modern shadow-md hover-lift mt-1">
+                                <i class="fas fa-save mr-2"></i> Update Laporan
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- PREVIOUS RESPONSE IF EXISTS -->
+                    {% if laporan.tanggapan_admin %}
+                    <div class="info-box shadow-soft rounded-modern bg-light p-1">
+                        <h4 class="text-xs font-bold uppercase mb-1">Tanggapan Terakhir</h4>
+                        <p class="text-sm mb-0">{{ laporan.tanggapan_admin }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

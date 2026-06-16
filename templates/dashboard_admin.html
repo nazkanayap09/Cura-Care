@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft" style="background-color: var(--accent-color);">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ nama }}</h4>
+                    <p>Admin Sarpras</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Management</p>
+                <a href="{{ url_for('dashboard_admin') }}" class="menu-item active">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="{{ url_for('kelola_laporan') }}" class="menu-item">
+                    <i class="fas fa-clipboard-list"></i> Kelola Laporan
+                </a>
+                <p class="menu-label">Content</p>
+                <a href="{{ url_for('kelola_tips') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i> Kelola Tips
+                </a>
+                <a href="{{ url_for('tambah_tips') }}" class="menu-item">
+                    <i class="fas fa-plus-square"></i> Tambah Tips
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <h1>Dashboard Admin</h1>
+                <p class="text-muted">Pantau dan kelola laporan pengaduan fasilitas sekolah.</p>
+            </header>
+
+            <!-- STATISTICS CARDS -->
+            <section class="stats-grid mb-2">
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #FEF3C7; color: #D97706;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Pending', 0) }}</h3>
+                        <p>Laporan Baru</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #E0F2FE; color: #0284C7;">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Diproses', 0) }}</h3>
+                        <p>Sedang Diproses</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #DCFCE7; color: #16A34A;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ stats.get('Selesai', 0) }}</h3>
+                        <p>Berhasil Diselesaikan</p>
+                    </div>
+                </div>
+
+                <div class="stat-card shadow-modern rounded-modern p-2 bg-white hover-lift">
+                    <div class="stat-icon" style="background-color: #F3E8FF; color: #9333EA;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ total_siswa if total_siswa else 0 }}</h3>
+                        <p>Total Siswa Lapor</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions mb-2">
+                <h2 class="mb-1">Navigasi Cepat</h2>
+                <div class="action-buttons">
+                    <a href="{{ url_for('kelola_laporan') }}" class="btn btn-primary btn-large rounded-modern shadow-md hover-lift">
+                        <i class="fas fa-clipboard-check mr-2"></i> Proses Laporan Masuk
+                    </a>
+                    <a href="{{ url_for('kelola_tips') }}" class="btn btn-secondary btn-large rounded-modern shadow-md hover-lift">
+                        <i class="fas fa-lightbulb mr-2"></i> Update Tips & Trik
+                    </a>
+                </div>
+            </section>
+
+            <!-- RECENT REPORTS MINI TABLE -->
+            <section class="table-section shadow-modern rounded-modern">
+                <div class="p-2 border-bottom d-flex justify-between align-center">
+                    <h3 class="mb-0">Aktivitas Terbaru</h3>
+                    <a href="{{ url_for('kelola_laporan') }}" class="text-sm font-bold text-primary">Lihat Semua <i class="fas fa-chevron-right ml-1"></i></a>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pelapor</th>
+                                <th>Judul</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if laporan_terbaru %}
+                                {% for item in laporan_terbaru %}
+                                <tr>
+                                    <td>{{ item.tanggal|strftime('%d/%m/%y') }}</td>
+                                    <td><strong>{{ item.nama_siswa }}</strong></td>
+                                    <td>{{ item.judul }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ item.status|lower|replace(' ', '') }}" style="position: static;">
+                                            {{ item.status }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('detail_laporan_admin', laporan_id=item.id) }}" class="btn btn-small btn-primary rounded-sm">
+                                            Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center p-2 text-muted">Tidak ada aktivitas terbaru.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

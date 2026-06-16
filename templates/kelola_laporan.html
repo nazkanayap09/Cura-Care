@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Laporan - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft" style="background-color: var(--accent-color);">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Admin') }}</h4>
+                    <p>Admin Sarpras</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Management</p>
+                <a href="{{ url_for('dashboard_admin') }}" class="menu-item">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="{{ url_for('kelola_laporan') }}" class="menu-item active">
+                    <i class="fas fa-clipboard-list"></i> Kelola Laporan
+                </a>
+                <p class="menu-label">Content</p>
+                <a href="{{ url_for('kelola_tips') }}" class="menu-item">
+                    <i class="fas fa-lightbulb"></i> Kelola Tips
+                </a>
+                <a href="{{ url_for('tambah_tips') }}" class="menu-item">
+                    <i class="fas fa-plus-square"></i> Tambah Tips
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('dashboard_admin') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+                    </a>
+                </div>
+                <h1>Kelola Laporan</h1>
+                <p class="text-muted">Lihat dan proses semua pengaduan fasilitas dari siswa.</p>
+            </header>
+
+            <!-- FILTER SECTION -->
+            <section class="filter-section mb-1">
+                <div class="filter-buttons">
+                    <a href="{{ url_for('kelola_laporan') }}" class="btn filter-btn {% if not current_status %}active{% endif %}">Semua</a>
+                    <a href="{{ url_for('kelola_laporan', status='Pending') }}" class="btn filter-btn {% if current_status == 'Pending' %}active{% endif %}">Pending</a>
+                    <a href="{{ url_for('kelola_laporan', status='Diproses') }}" class="btn filter-btn {% if current_status == 'Diproses' %}active{% endif %}">Diproses</a>
+                    <a href="{{ url_for('kelola_laporan', status='Selesai') }}" class="btn filter-btn {% if current_status == 'Selesai' %}active{% endif %}">Selesai</a>
+                </div>
+            </section>
+
+            <section class="table-section shadow-modern rounded-modern">
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pelapor</th>
+                                <th>Judul Laporan</th>
+                                <th>Lokasi</th>
+                                <th>Status</th>
+                                <th class="icon-cell">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if laporan %}
+                                {% for item in laporan %}
+                                <tr>
+                                    <td>{{ item.tanggal|strftime('%d/%m/%y') }}</td>
+                                    <td><strong>{{ item.nama_siswa }}</strong></td>
+                                    <td>{{ item.judul }}</td>
+                                    <td>{{ item.lokasi }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ item.status|lower|replace(' ', '') }}" style="position: static;">
+                                            {{ item.status }}
+                                        </span>
+                                    </td>
+                                    <td class="icon-cell">
+                                        <a href="{{ url_for('detail_laporan_admin', laporan_id=item.id) }}" class="btn btn-small btn-primary rounded-sm shadow-sm hover-lift">
+                                            Proses <i class="fas fa-chevron-right ml-1"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center p-2 text-muted">
+                                        <div class="p-2">
+                                            <i class="fas fa-check-circle mb-1" style="font-size: 3rem; opacity: 0.3; color: var(--accent-success);"></i>
+                                            <p>Tidak ada laporan dengan status ini.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

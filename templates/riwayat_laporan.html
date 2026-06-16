@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Laporan - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Siswa') }}</h4>
+                    <p>Siswa</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Main Menu</p>
+                <a href="{{ url_for('dashboard_siswa') }}" class="menu-item">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="{{ url_for('form_lapor') }}" class="menu-item">
+                    <i class="fas fa-plus-circle"></i> Form Lapor
+                </a>
+                <a href="{{ url_for('riwayat_laporan') }}" class="menu-item active">
+                    <i class="fas fa-history"></i> Riwayat Laporan
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('dashboard_siswa') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Dashboard
+                    </a>
+                </div>
+                <h1>Riwayat Laporan</h1>
+                <p class="text-muted">Pantau status perkembangan laporan fasilitas yang Anda ajukan.</p>
+            </header>
+
+            <section class="table-section shadow-modern rounded-modern">
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Judul Laporan</th>
+                                <th>Lokasi</th>
+                                <th>Status</th>
+                                <th class="icon-cell">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if laporan %}
+                                {% for item in laporan %}
+                                <tr>
+                                    <td>{{ item.tanggal|strftime('%d %b %Y') }}</td>
+                                    <td><strong>{{ item.judul }}</strong></td>
+                                    <td>{{ item.lokasi }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ item.status|lower|replace(' ', '') }}" style="position: static;">
+                                            {{ item.status }}
+                                        </span>
+                                    </td>
+                                    <td class="icon-cell">
+                                        <a href="{{ url_for('detail_laporan_siswa', laporan_id=item.id) }}" class="btn btn-small btn-primary rounded-sm shadow-sm hover-lift">
+                                            <i class="fas fa-search-plus mr-1"></i> Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center p-2 text-muted">
+                                        <div class="p-2">
+                                            <i class="fas fa-folder-open mb-1" style="font-size: 3rem; opacity: 0.3;"></i>
+                                            <p>Anda belum pernah membuat laporan.</p>
+                                            <a href="{{ url_for('form_lapor') }}" class="btn btn-accent btn-small rounded-sm mt-1">Buat Laporan Sekarang</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

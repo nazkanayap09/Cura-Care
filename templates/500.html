@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Error Server</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="error-page">
+    <div class="error-container">
+        <div class="error-box">
+            <h1 class="error-code">500</h1>
+            <h2 class="error-title">Terjadi Kesalahan Server</h2>
+            <p class="error-message">Maaf, terjadi kesalahan pada server kami.</p>
+            <div class="error-icon">🐢 ⚠️</div>
+            <a href="{{ url_for('landing_page') }}" class="btn btn-primary btn-large">
+                🏠 Kembali ke Halaman Utama
+            </a>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

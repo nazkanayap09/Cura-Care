@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Admin - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft" style="background-color: var(--text-dark);">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Super Admin') }}</h4>
+                    <p>Super Admin</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">System Overview</p>
+                <a href="{{ url_for('dashboard_super_admin') }}" class="menu-item">
+                    <i class="fas fa-server"></i> System Dashboard
+                </a>
+                <a href="{{ url_for('laporan_keseluruhan') }}" class="menu-item">
+                    <i class="fas fa-database"></i> Laporan Keseluruhan
+                </a>
+                <p class="menu-label">User Management</p>
+                <a href="{{ url_for('kelola_admin') }}" class="menu-item">
+                    <i class="fas fa-users-cog"></i> Kelola Admin
+                </a>
+                <a href="{{ url_for('tambah_admin') }}" class="menu-item active">
+                    <i class="fas fa-user-plus"></i> Tambah Admin
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('kelola_admin') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Kelola Admin
+                    </a>
+                </div>
+                <h1>Tambah Admin Baru</h1>
+                <p class="text-muted">Daftarkan petugas sarana dan prasarana baru ke dalam sistem.</p>
+            </header>
+
+            <section class="form-container">
+                <div class="form-box shadow-modern rounded-modern">
+                    {% if error %}
+                        <div class="alert alert-error mb-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i> {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" class="form-admin">
+                        <!-- USERNAME -->
+                        <div class="form-group">
+                            <label for="username">
+                                <i class="fas fa-user label-icon"></i> Username <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username" 
+                                class="form-input rounded-modern"
+                                placeholder="Masukkan username unik"
+                                required
+                                pattern="^[a-zA-Z0-9_]+$"
+                                title="Username hanya boleh mengandung huruf, angka, dan underscore"
+                                maxlength="50"
+                            >
+                            <span class="form-help">Hanya boleh mengandung huruf, angka, dan underscore</span>
+                        </div>
+
+                        <!-- NAMA LENGKAP -->
+                        <div class="form-group">
+                            <label for="nama">
+                                <i class="fas fa-id-card label-icon"></i> Nama Lengkap <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="nama" 
+                                name="nama" 
+                                class="form-input rounded-modern"
+                                placeholder="Masukkan nama lengkap petugas"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope label-icon"></i> Email <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input rounded-modern"
+                                placeholder="Masukkan email admin"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock label-icon"></i> Password <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input rounded-modern"
+                                placeholder="Masukkan password (minimal 6 karakter)"
+                                required
+                                minlength="6"
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div class="form-group">
+                            <label for="confirm_password">
+                                <i class="fas fa-shield-alt label-icon"></i> Konfirmasi Password <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="password" 
+                                id="confirm_password" 
+                                name="confirm_password" 
+                                class="form-input rounded-modern"
+                                placeholder="Ulangi password"
+                                required
+                                minlength="6"
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <div class="form-actions mt-2">
+                            <button type="submit" class="btn btn-accent btn-large rounded-modern shadow-md hover-lift">
+                                <i class="fas fa-user-plus mr-2"></i> Daftarkan Admin
+                            </button>
+                            <a href="{{ url_for('kelola_admin') }}" class="btn btn-secondary btn-large rounded-modern">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

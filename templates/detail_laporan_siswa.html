@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Laporan - Cura & Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar shadow-premium">
+            <div class="sidebar-header">
+                <span class="logo-icon">🐢</span>
+                <span class="sidebar-brand">Cura & Care</span>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar shadow-soft">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>{{ session.get('nama', 'Siswa') }}</h4>
+                    <p>Siswa</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <p class="menu-label">Main Menu</p>
+                <a href="{{ url_for('dashboard_siswa') }}" class="menu-item">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="{{ url_for('form_lapor') }}" class="menu-item">
+                    <i class="fas fa-plus-circle"></i> Form Lapor
+                </a>
+                <a href="{{ url_for('riwayat_laporan') }}" class="menu-item active">
+                    <i class="fas fa-history"></i> Riwayat Laporan
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('logout') }}" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header mb-2">
+                <div class="back-navigation">
+                    <a href="{{ url_for('riwayat_laporan') }}" class="nav-link text-primary p-0">
+                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Riwayat
+                    </a>
+                </div>
+                <div class="d-flex justify-between align-center">
+                    <h1>Detail Laporan</h1>
+                    <span class="badge badge-large badge-{{ laporan.status|lower|replace(' ', '') }} shadow-sm">
+                        {{ laporan.status }}
+                    </span>
+                </div>
+            </header>
+
+            <div class="detail-grid">
+                <div class="detail-main shadow-modern rounded-modern bg-white p-2">
+                    <h2 class="mb-1">{{ laporan.judul }}</h2>
+                    
+                    <div class="d-flex gap-2 flex-wrap mb-2 border-bottom pb-1">
+                        <span><i class="fas fa-map-marker-alt text-muted mr-1"></i> {{ laporan.lokasi }}</span>
+                        <span><i class="fas fa-calendar-alt text-muted mr-1"></i> {{ laporan.tanggal|strftime('%d %B %Y') }}</span>
+                        <span><i class="fas fa-clock text-muted mr-1"></i> {{ laporan.tanggal|strftime('%H:%M') }}</span>
+                        <span><i class="fas fa-hashtag text-muted mr-1"></i> ID: #{{ laporan.id }}</span>
+                    </div>
+
+                    <div class="detail-section mb-2">
+                        <h3 class="text-sm font-bold text-muted uppercase mb-1">Kronologi Kerusakan</h3>
+                        <div class="detail-content p-1 bg-light rounded-modern">
+                            {{ laporan.detail }}
+                        </div>
+                    </div>
+
+                    {% if laporan.foto %}
+                    <div class="detail-section mb-2">
+                        <h3 class="text-sm font-bold text-muted uppercase mb-1">Foto Bukti</h3>
+                        <div class="detail-image-container shadow-soft rounded-modern overflow-hidden">
+                            <img src="{{ url_for('uploaded_file', filename=laporan.foto) }}" alt="Foto Kerusakan" style="width: 100%; height: auto; display: block;">
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="detail-sidebar d-flex flex-column gap-1">
+                    <!-- ADMIN RESPONSE -->
+                    <div class="response-card shadow-modern rounded-modern bg-white p-2 border-left" style="border-left: 5px solid var(--primary-color) !important;">
+                        <h3 class="text-sm font-bold uppercase mb-1"><i class="fas fa-comment-dots mr-1"></i> Tanggapan Admin</h3>
+                        {% if laporan.tanggapan_admin %}
+                            <p class="mb-0">{{ laporan.tanggapan_admin }}</p>
+                        {% else %}
+                            <p class="text-muted italic mb-0">Belum ada tanggapan dari tim sarpras. Laporan Anda sedang dalam antrean verifikasi.</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- TIMELINE -->
+                    <div class="timeline-card shadow-modern rounded-modern bg-white p-2">
+                        <h3 class="text-sm font-bold uppercase mb-2">Status Progress</h3>
+                        <div class="modern-timeline">
+                            <div class="timeline-step {% if laporan.status in ['Pending', 'Diproses', 'Selesai'] %}active{% endif %}">
+                                <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+                                <div class="step-label">Laporan Dibuat</div>
+                            </div>
+                            <div class="timeline-step {% if laporan.status in ['Diproses', 'Selesai'] %}active{% endif %}">
+                                <div class="step-icon"><i class="fas fa-tools"></i></div>
+                                <div class="step-label">Sedang Diproses</div>
+                            </div>
+                            <div class="timeline-step {% if laporan.status == 'Selesai' %}active{% endif %}">
+                                <div class="step-icon"><i class="fas fa-check-double"></i></div>
+                                <div class="step-label">Telah Selesai</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
